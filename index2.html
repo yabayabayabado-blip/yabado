@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>ROM Patch Studio V2.1.5｜ROM ISO 補丁與全球使用計數</title>
+<meta name="color-scheme" content="dark"><title>ROM Patch Studio V2.1.8｜ROM ISO 補丁與全球使用計數</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--panel:#151f32;--panel2:#1a2a42;--line:#33445e;--txt:#eff5ff;--muted:#b2c1d5;--blue:#a8cdff;--good:#8fe8be;--warn:#ffd58b;--bad:#ffb2b2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 75% 20% at 50% -3%,#2b4773,transparent 85%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Microsoft JhengHei','Noto Sans TC',sans-serif;line-height:1.55}
@@ -30,11 +30,28 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
 [hidden]{display:none!important}
 @media(max-width:780px){header{padding-top:22px}.two{grid-template-columns:1fr}.details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.option-grid{grid-template-columns:1fr}.panel{padding:17px}.drop{min-height:157px}.hero{align-items:flex-start}.pill{font-size:11px}}
 @media(max-width:440px){.wrap{padding-left:12px;padding-right:12px}h1{font-size:23px}.logo{width:46px;height:46px}.format-list b,.format-list span{font-size:11px}.details-grid{grid-template-columns:1fr}.info.wide{grid-column:span 1}.pill{padding:6px 8px}.hero{gap:12px}.panelhead{flex-wrap:wrap}}
+/* V2.1.7: native mobile input and clear task status; desktop layout unchanged. */
+.mobile-file{width:100%;margin:10px 0 0;font-size:14px;color:var(--txt);background:#0e1a2a;border:1px solid #526984;border-radius:9px;padding:8px;min-height:46px;overflow:hidden}
+.mobile-file::file-selector-button,.mobile-file::-webkit-file-upload-button{background:#284e77;color:#e5f1ff;border:1px solid #698bb4;border-radius:7px;padding:8px 11px;margin-right:8px;font-weight:700}
+.mobile-flow{margin-top:12px;border:1px solid #45617e;border-radius:10px;padding:11px 13px;background:#1b2e4a;font-size:13px;overflow-wrap:anywhere}
+.mobile-flow button{display:block;width:100%;margin-top:9px;background:#a8cdff;color:#10233b;border:1px solid #d2e7ff;border-radius:8px;min-height:44px;font-weight:750;font-size:13px}
+#riskLabel.mobile-risk{display:flex;gap:10px;align-items:flex-start;padding:12px;margin-top:12px;border:1px solid #846338;border-radius:10px;background:#3d2e1a;color:#ffe2ac;font-size:14px;line-height:1.55;cursor:pointer;min-height:48px;scroll-margin-top:12px}
+#riskLabel.mobile-risk input{accent-color:#99c8ff;width:21px;height:21px;flex:0 0 auto;margin:2px 0 0}
+#applySection{scroll-margin-top:12px}.mobile-mode .drop{min-height:120px;padding:12px}.mobile-mode .drop .glyph{font-size:26px}.mobile-mode .legacy-pick{display:none}
+.mobile-mode #saveMode,.mobile-mode #chooseSaveFolder,.mobile-mode #directSaveLabel{display:none}.mobile-mode .option-footer label{min-height:35px;align-items:center}.mobile-mode .option-footer input{width:19px;height:19px}
+.mobile-mode .actions .btn{flex:1 1 100%;width:100%;min-height:48px}.mobile-mode .save-location>label{margin-bottom:0}
+#engineStatus{margin-top:4px;color:#9fb3cc;font-size:11px}.mobile-mode #engineStatus{font-size:12px}
+/* V2.1.8: full-file CRC32 shown with the selected source ROM. */
+.rom-crc{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid #354965;font-size:12px;color:#b7c7dc}
+.rom-crc strong{font-family:Consolas,'Courier New',monospace;font-size:16px;letter-spacing:.035em;color:#a8cdff;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.rom-crc[data-status="ready"] strong{color:var(--good)}.rom-crc[data-status="error"] strong{font-family:inherit;letter-spacing:0;font-size:12px;color:var(--bad)}
+.rom-crc .crc-hint{font-size:11px;color:#acbfd6;flex-basis:100%;overflow-wrap:anywhere}
+.rom-crc-progress{height:4px;flex-basis:100%;overflow:hidden;border-radius:5px;background:#293d59}.rom-crc-progress span{display:block;height:100%;width:0;background:#8fe4c5;transition:width .1s}
 </style>
 </head>
 <body>
 <header class="wrap">
- <div class="hero"><div class="brand"><div class="logo" aria-hidden="true">▣</div><div><h1>ROM Patch Studio</h1><p class="sub">V2.1.5｜ROM · ISO · BIN 補丁工作站</p></div></div><div class="pill">● 檔案本機處理</div></div>
+ <div class="hero"><div class="brand"><div class="logo" aria-hidden="true">▣</div><div><h1>ROM Patch Studio</h1><p class="sub">V2.1.8｜ROM · ISO · BIN 補丁工作站</p></div></div><div class="pill">● 檔案本機處理</div></div>
  <p class="lead">載入原始遊戲檔與補丁，程式會讀取格式、檢查可取得的原始版本資訊，完成後另存新檔。支援拖曳、選檔及大型光碟映像檔的分段處理。ROM 與補丁完全在本機處理。</p>
  <div class="format-list"><b>BPS</b><b>UPS</b><b>IPS</b><b>IPS32</b><b>PPF 1／2／3</b><span class="partial">XDELTA／VCDIFF（標準無次級壓縮）</span></div>
 </header>
@@ -42,13 +59,14 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
  <div class="two">
   <section class="panel"><div class="panelhead"><h2>01｜原始 ROM／ISO／BIN</h2><span class="tag">點選或拖曳</span></div>
    <div class="drop" id="romDrop" role="button" tabindex="0"><span class="glyph" aria-hidden="true">⇧</span><strong>拖曳原始遊戲檔到這裡</strong><span class="hint">ROM、ISO、BIN、IMG 等未壓縮檔案</span><span class="pick">選擇遊戲檔案</span></div>
-   <input type="file" id="romInput" hidden><div class="legacy-pick"><button type="button" class="mini" id="romLegacyPick">一般選檔（備用）</button></div><div class="filebox" id="romFileBox"><div class="filemeta"><div class="filename" id="romFileName"></div><div class="filedetail" id="romFileDetails"></div></div><button type="button" class="mini" id="removeRom">移除</button></div>
+   <input type="file" id="romInput" aria-label="選擇原始遊戲檔案" hidden><div class="legacy-pick"><button type="button" class="mini" id="romLegacyPick">一般選檔（備用）</button></div><div class="filebox" id="romFileBox"><div class="filemeta"><div class="filename" id="romFileName"></div><div class="filedetail" id="romFileDetails"></div><div id="romCrcBox" class="rom-crc" data-status="waiting" hidden><span>原始檔 CRC32</span><strong id="romCrcValue" role="status" aria-live="polite">—</strong><div class="rom-crc-progress" id="romCrcProgress" role="progressbar" aria-label="原始檔 CRC32 計算進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="romCrcBar"></span></div><span class="crc-hint" id="romCrcHint">完整原始檔（含檔頭，如有）</span></div></div><button type="button" class="mini" id="removeRom">移除</button></div>
   </section>
   <section class="panel"><div class="panelhead"><h2>02｜補丁檔案</h2><span class="tag">自動辨識格式</span></div>
    <div class="drop" id="patchDrop" role="button" tabindex="0"><span class="glyph" aria-hidden="true">⇧</span><strong>拖曳補丁到這裡</strong><span class="hint">BPS、UPS、IPS、IPS32、PPF、XDELTA</span><span class="pick">選擇補丁檔案</span></div>
-   <input type="file" id="patchInput" accept=".bps,.ups,.ips,.ips32,.ppf,.xdelta,.vcdiff,.delta" hidden><div class="filebox" id="patchFileBox"><div class="filemeta"><div class="filename" id="patchFileName"></div><div class="filedetail" id="patchFileDetails"></div></div><button type="button" class="mini" id="removePatch">移除</button></div>
+   <input type="file" id="patchInput" aria-label="選擇補丁檔案" accept=".bps,.ups,.ips,.ips32,.ppf,.xdelta,.vcdiff,.delta" hidden><div class="filebox" id="patchFileBox"><div class="filemeta"><div class="filename" id="patchFileName"></div><div class="filedetail" id="patchFileDetails"></div></div><button type="button" class="mini" id="removePatch">移除</button></div>
   </section>
  </div>
+ <div class="mobile-flow" id="mobileFlow" hidden role="status" aria-live="polite"><span id="mobileFlowText">請先選擇 ROM 與補丁。</span><button type="button" id="mobileFlowBtn" hidden>前往套用補丁</button></div>
  <section class="panel section"><div class="panelhead"><div><h2>03｜補丁所需原始遊戲檔資訊</h2><p class="status">以補丁實際內含資料為準；未記載的欄位會如實標示「無資訊」，不會臆測 CRC32。</p></div><span class="tag" id="formatTag">尚未載入</span></div>
   <div class="empty" id="emptyInfo">載入補丁後，這裡會顯示遊戲名稱、補丁格式及可取得的來源驗證資訊。</div>
   <div class="details-grid" id="detailsGrid" hidden>
@@ -64,8 +82,9 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
   </div>
   <div class="notice" id="notice" role="status" aria-live="polite"><span class="symbol" id="noticeSymbol">i</span><span id="noticeText">請選擇原始檔與補丁。</span></div>
   <p class="help" id="patchNote" hidden></p>
+   <p class="help" id="engineStatus" role="status"></p>
  </section>
- <section class="panel section"><div class="panelhead"><h2>04｜套用補丁並另存新檔</h2><span class="tag">不會直接修改載入的來源</span></div>
+ <section class="panel section" id="applySection"><div class="panelhead"><h2>04｜套用補丁並另存新檔</h2><span class="tag">不會直接修改載入的來源</span></div>
   <div class="option-grid">
     <div class="row-input"><label for="outputName">輸出檔名</label><input id="outputName" spellcheck="false" autocomplete="off" placeholder="依原始檔自動產生" maxlength="240"></div>
     <div class="row-input"><label for="manualCrc">補丁說明指定的原始 CRC32（選填）</label><input id="manualCrc" inputmode="text" spellcheck="false" maxlength="18" placeholder="例如 BA595897（僅無內建 CRC 的格式）"></div>
@@ -84,9 +103,9 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
   <div class="option-footer">
    <label id="riskLabel"><input id="ackRisk" type="checkbox">我已確認無 CRC32 驗證補丁所需的原始版本與映像檔型態</label>
    <label id="undoLabel" hidden><input id="undoPpf" type="checkbox">PPF3：使用 Undo 資料還原</label>
-   <label><input id="directSave" type="checkbox" checked>使用系統「另存新檔」視窗（預設；Chrome／Edge，可選擇位置）</label>
+   <label id="directSaveLabel"><input id="directSave" type="checkbox" checked>使用系統「另存新檔」視窗（預設；Chrome／Edge，可選擇位置）</label>
   </div>
-  <div class="actions"><button class="btn mainbtn" id="applyBtn" type="button" disabled>開始套用補丁</button><a class="btn dl" id="downloadBtn" role="button" aria-disabled="true" tabindex="-1" hidden>下載完成的 ROM／ISO（瀏覽器下載）</a><button class="btn outline" id="hashBtn" type="button" disabled>計算原始 CRC32</button></div>
+  <div class="actions"><button class="btn mainbtn" id="applyBtn" type="button" disabled>開始套用補丁</button><a class="btn dl" id="downloadBtn" role="button" aria-disabled="true" tabindex="-1" hidden>下載完成的 ROM／ISO（瀏覽器下載）</a><button class="btn dl" id="shareBtn" type="button" hidden>分享／儲存至檔案（手機）</button><button class="btn outline" id="hashBtn" type="button" disabled>重新計算原始 CRC32</button></div>
   <div class="progress" id="progress"><div class="progline"><span id="progressText">準備中</span><span id="progressPct">0%</span></div><div class="track"><div class="bar" id="progressBar"></div></div></div>
   <div class="result" id="result"><strong id="resultTitle">補丁套用完成</strong><p id="resultDetails"></p></div>
   <p class="help" id="saveHint">Chrome／Edge 會在套用前開啟另存視窗，預設來源 ROM 資料夾，也可選其他資料夾；原始檔不會被覆寫。</p>
@@ -94,13 +113,14 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
  <details><summary>支援限制、光碟注意事項與隱私說明</summary>
    <p><strong>主機：</strong>不依主機名稱限制，FC、SFC、GB、GBA、MD、N64、NDS 等一般 ROM，及 PS1、PS2、PSP、Saturn、Dreamcast、GameCube、Wii 等未壓縮 ISO／BIN 均可依相符補丁嘗試；可套用不等於可以修復壓縮或特殊封裝。</p>
    <p><strong>格式：</strong>BPS、UPS 會驗證補丁及輸出 CRC32；PPF2／PPF3 可依原始區塊驗證；IPS／IPS32／PPF1 無內建原始 CRC32，請搭配補丁發布者指定版本。BPS 目標需暫存（上限 512 MiB）。VCDIFF 小型檔案可在記憶體模式下載，大型檔案可分段直存，但直存模式尚未支援 VCD_TARGET 跨視窗回讀。XDELTA 目前支援採標準碼表、未採用次級壓縮的 VCDIFF；含 LZMA/DJW/自訂碼表的版本會明確拒絕，不會假裝成功。</p>
+   <p><strong>手機：</strong>手機使用一般選檔與瀏覽器下載，不需要電腦專用的另存視窗；建議先把 iCloud／雲端檔案下載到本機。為降低手機瀏覽器被系統終止的風險，手機的記憶體輸出上限為 128 MiB，VCDIFF 單一視窗上限為 32 MiB。大型光碟映像檔請用桌面版。</p>
    <p><strong>儲存目錄：</strong>Chrome／Edge 使用原生檔案選擇器載入 ROM 後，可把原檔所在資料夾作為另存視窗的起始位置；使用拖曳時會嘗試取得位置，若瀏覽器未提供檔案控制代碼，請改用選檔或自選輸出資料夾。瀏覽器基於安全性不提供完整磁碟路徑，且儲存前必須由使用者確認；其他瀏覽器可能只能使用預設下載資料夾。</p>
    <p><strong>大型檔案：</strong>IPS、IPS32、PPF、UPS 以及支援的 XDELTA 可分段處理，需 Chrome／Edge 提供 File System Access API；是否可完成仍取決於可用磁碟空間、瀏覽器與檔案實際結構。IPS 只能寫入前 16 MiB，IPS32 最高使用 32-bit 偏移；PPF3 支援 64-bit 偏移但受瀏覽器安全整數限制。</p>
    <p><strong>光碟：</strong>CUE 是索引，請對補丁指定的 BIN/ISO 操作。多音軌或多檔 BIN 不會自動整合；套用後保留原有 CUE 並確認檔名對應。CHD、CSO、RVZ、GCZ 等壓縮映像須先解壓還原，程式不會把它們冒充原始 ISO。</p>
    <p><strong>隱私：</strong>這份 HTML 的補丁處理 CSS、JavaScript 及工作執行緒完全內嵌。ROM、ISO、BIN、補丁內容與檔名都只留在本機；只在設定 Google Apps Script 計數服務後，傳送「ROM 或補丁」的匿名載入事件與隨機去重 ID，不傳送任何檔案資料。無網路仍可打補丁；計數會留在本機佇列，恢復連線後嘗試同步。</p>
  </details>
 </main>
-<footer class="wrap">ROM Patch Studio V2.1.5 · 繁體中文（臺灣） · <strong>檔案本機處理／全球共用匿名載入計數</strong><br>請使用自己合法取得的遊戲檔與補丁。大型檔案儲存請使用最新版 Chrome 或 Edge。
+<footer class="wrap">ROM Patch Studio V2.1.8 · 繁體中文（臺灣） · <strong>檔案本機處理／全球共用匿名載入計數</strong><br>請使用自己合法取得的遊戲檔與補丁。大型檔案儲存請使用最新版 Chrome 或 Edge。
  <div class="usage-panel" aria-label="全球共用檔案載入統計（臺灣時間）" title="每次選取或拖入 ROM 或補丁時記錄一次，資料只包含類型與匿名事件編號，不上傳任何檔案資訊。">
   <span class="usage-label">全球計次</span>
   <span>今日 <b id="todayLoadCount">—</b></span>
@@ -110,12 +130,16 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;curs
   <span id="counterConnection" data-status="warn" role="status" aria-live="polite">讀取中…</span>
  </div>
 </footer>
-<script id="worker-source" type="text/plain">
+<script>
+function romPatchEngine(self, options) {
 'use strict';
+options=options||{};
+const LOCAL=!!options.local;
+const MOBILE=!!options.mobile;
 // ROM Patch Studio V2.0.0. This worker only reads local File/Blob objects.
-const MEMORY_LIMIT = 512 * 1024 * 1024;
-const CHUNK = 4 * 1024 * 1024;
-const MAX_WINDOW = 128 * 1024 * 1024;
+const MEMORY_LIMIT = (MOBILE?128:512) * 1024 * 1024;
+const CHUNK = (MOBILE?2:4) * 1024 * 1024;
+const MAX_WINDOW = (MOBILE?32:128) * 1024 * 1024;
 const MAX_RECORDS = 20000000;
 const TABLE = new Uint32Array(256);
 for (let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=(c&1)?(c>>>1)^0xEDB88320:c>>>1;TABLE[i]=c>>>0;}
@@ -130,9 +154,38 @@ function readBE32(b,p){return ((b[p]<<24)|(b[p+1]<<16)|(b[p+2]<<8)|b[p+3])>>>0;}
 function isMatching(b,offset,s){for(let i=0;i<s.length;i++)if(b[offset+i]!==s.charCodeAt(i))return false;return true;}
 function decText(b){let s=new TextDecoder('utf-8').decode(b);if(s.includes('\ufffd')){try{s=new TextDecoder('shift_jis').decode(b);}catch(e){}}return s.replace(/[\x00-\x1f]+/g,' ').trim();}
 function notify(job, message, percent){self.postMessage({kind:'progress',job,message,percent:Math.max(0,Math.min(100,Math.round(percent)))});}
-async function sliceBytes(file, start, end){return new Uint8Array(await file.slice(start,end).arrayBuffer());}
+// FileReader is available in Safari / older WebViews even if Blob.arrayBuffer is not.
+const READ_TIMEOUT=30000;
+function readViaReader(blob){return new Promise((resolve,reject)=>{
+  if(typeof FileReader!=='function'){reject(new Error('FileReader 不可用'));return;}
+  const reader=new FileReader();let done=false;
+  const timer=setTimeout(()=>{finish(new Error('FileReader 讀取逾時'));try{reader.abort();}catch(e){}},READ_TIMEOUT);
+  function finish(err,value){if(done)return;done=true;clearTimeout(timer);reader.onload=reader.onerror=reader.onabort=null;err?reject(err):resolve(value);}
+  reader.onload=()=>finish(null,reader.result);
+  reader.onerror=()=>finish(reader.error||new Error('FileReader 讀取失敗'));
+  reader.onabort=()=>finish(new Error('檔案讀取中止'));
+  try{reader.readAsArrayBuffer(blob);}catch(e){finish(e);}
+});}
+function readViaArrayBuffer(blob){return new Promise((resolve,reject)=>{
+  if(typeof blob.arrayBuffer!=='function'){reject(new Error('Blob.arrayBuffer 不可用'));return;}
+  const timer=setTimeout(()=>reject(new Error('Blob 讀取逾時')),READ_TIMEOUT);
+  Promise.resolve().then(()=>blob.arrayBuffer()).then(v=>{clearTimeout(timer);resolve(v);},e=>{clearTimeout(timer);reject(e);});
+});}
+async function sliceBytes(file,start,end){
+  const blob=file.slice(start,end);if(!blob.size)return new Uint8Array(0);
+  let last;const readers=LOCAL?[readViaReader,readViaArrayBuffer]:[readViaArrayBuffer,readViaReader];
+  for(const read of readers){try{const data=await read(blob);if(!data||data.byteLength!==blob.size)throw new Error('讀取長度不符');return new Uint8Array(data);}catch(e){last=e;}}
+  die('檔案讀取失敗或逾時。手機請先將 ROM／補丁從 iCloud 或其他雲端下載至本機，再重新選取。'+(last&&last.message?'（'+last.message+'）':''));
+}
+async function yieldTask(job){
+  if(typeof self.isCanceled==='function'&&self.isCanceled(job))die('操作已取消或已換檔。');
+  if(LOCAL)await new Promise(resolve=>setTimeout(resolve,0));
+  if(typeof self.isCanceled==='function'&&self.isCanceled(job))die('操作已取消或已換檔。');
+}
+async function crcOutput(bytes,job){let c=0xffffffff;for(let pos=0;pos<bytes.length;pos+=CHUNK){c=crcStep(c,bytes.subarray(pos,Math.min(bytes.length,pos+CHUNK)));if(LOCAL){notify(job,'計算輸出 CRC32',94+5*Math.min(bytes.length,pos+CHUNK)/Math.max(1,bytes.length));await yieldTask(job);}}return (c^0xffffffff)>>>0;}
+const activeHashes=new Set(),cancelledHashes=new Set();
 async function hashFile(file,start=0,end=file.size,job=null,from=0,to=100){
-  let c=0xffffffff;for(let pos=start;pos<end;pos+=CHUNK){const b=await sliceBytes(file,pos,Math.min(pos+CHUNK,end));c=crcStep(c,b);if(job&&((pos-start)%(CHUNK*12)===0))notify(job,'分段計算 CRC32',from+(to-from)*(pos-start)/(end-start||1));}
+  let c=0xffffffff;for(let pos=start;pos<end;pos+=CHUNK){if(cancelledHashes.has(job))die('操作已取消或已換檔。');const b=await sliceBytes(file,pos,Math.min(pos+CHUNK,end));if(cancelledHashes.has(job))die('操作已取消或已換檔。');c=crcStep(c,b);if(job)notify(job,'分段計算 CRC32',from+(to-from)*(Math.min(pos+CHUNK,end)-start)/(end-start||1));if(LOCAL)await yieldTask(job);}
   return (c^0xffffffff)>>>0;
 }
 class Cursor{
@@ -141,6 +194,7 @@ class Cursor{
   async byte(){if(this.pos<this.cachedStart||this.pos>=this.cachedStart+this.cached.length)await this.refill();return this.cached[this.pos++-this.cachedStart];}
   async take(n){checkSafe(n,'補丁讀取長度');if(this.pos+n>this.end)die('補丁資料不完整，已停止。');if(n===0)return new Uint8Array(0);
     if(this.pos>=this.cachedStart&&this.pos+n<=this.cachedStart+this.cached.length){let b=this.cached.subarray(this.pos-this.cachedStart,this.pos-this.cachedStart+n);this.pos+=n;return b;}
+    if(n<=256*1024){await this.refill();if(this.pos+n<=this.cachedStart+this.cached.length){const b=this.cached.subarray(this.pos-this.cachedStart,this.pos-this.cachedStart+n);this.pos+=n;return b;}}
     const b=await sliceBytes(this.file,this.pos,this.pos+n);if(b.length!==n)die('補丁讀取失敗。');this.pos+=n;return b;
   }
   async skip(n){checkSafe(n,'補丁略過長度');if(this.pos+n>this.end)die('補丁資料長度異常。');this.pos+=n;}
@@ -148,7 +202,7 @@ class Cursor{
   async be24(){const b=await this.take(3);return b[0]*65536+b[1]*256+b[2];}
   async be32(){const b=await this.take(4);return readBE32(b,0);}
   async le32(){const b=await this.take(4);return readLE32(b,0);}
-  async le64(){const b=await this.take(8);const n=BigInt(readLE32(b,0))+(BigInt(readLE32(b,4))<<32n);if(n>BigInt(Number.MAX_SAFE_INTEGER))die('PPF3 補丁指定的偏移超過瀏覽器安全整數範圍。');return Number(n);}
+  async le64(){const b=await this.take(8);const hi=readLE32(b,4),lo=readLE32(b,0);const n=hi*4294967296+lo;if(!Number.isSafeInteger(n))die('PPF3 補丁指定的偏移超過瀏覽器安全整數範圍。');return n;}
   async bpsVar(){let value=0,shift=1;for(let i=0;i<10;i++){const x=await this.byte();value+=(x&127)*shift;checkSafe(value,'BPS/UPS 數值');if(x&128)return value;shift*=128;value+=shift;checkSafe(value,'BPS/UPS 數值');}die('補丁變數整數過長。');}
   async vVar(){let value=0;for(let i=0;i<10;i++){let x=await this.byte();value=value*128+(x&127);checkSafe(value,'VCDIFF 數值');if(!(x&128))return value;}die('VCDIFF 整數過長。');}
   // Fetch up to 256 KiB of nonzero UPS XOR bytes and consume the delimiter if present.
@@ -244,14 +298,15 @@ async function scanRecords(file,type,info,job,inspection){
   const ips=type==='IPS'||type==='IPS32';const start=ips?5:type==='PPF1'?56:(type==='PPF2'||info.blockcheck)?1084:60;
   const end=ips?file.size:await ppfDataEnd(file,type,start);
   if(end<start)die('補丁檔案缺少紀錄資料。');
-  let cur=new Cursor(file,start,end),count=0,maxWrite=0,truncateSize=null;
+  let cur=new Cursor(file,start,end),count=0,maxWrite=0,truncateSize=null,sawEOF=false;
+  if(job)notify(job,'開始掃描補丁寫入紀錄',5);
   while(cur.pos<cur.end){
     if(++count>MAX_RECORDS)die('補丁紀錄超過安全上限。');
     let offset,size,n,byte=null;
     if(ips){
       const sizeOffset=type==='IPS'?3:4;const raw=await cur.take(sizeOffset);
       if((type==='IPS'&&isMatching(raw,0,'EOF'))||(type==='IPS32'&&isMatching(raw,0,'EEOF'))){
-        count--;if(cur.pos<cur.end){if(cur.end-cur.pos!==sizeOffset)die('IPS EOF 後附加資料長度錯誤。');truncateSize=type==='IPS'?await cur.be24():await cur.be32();}break;
+        sawEOF=true;count--;if(cur.pos<cur.end){if(cur.end-cur.pos!==sizeOffset)die('IPS EOF 後附加資料長度錯誤。');truncateSize=type==='IPS'?await cur.be24():await cur.be32();}break;
       }
       offset=type==='IPS'?raw[0]*65536+raw[1]*256+raw[2]:readBE32(raw,0);
       size=await cur.be16();if(size===0){n=await cur.be16();byte=await cur.byte();}else{n=size;await cur.skip(size);}
@@ -260,18 +315,19 @@ async function scanRecords(file,type,info,job,inspection){
       await cur.skip(n*(type==='PPF3'&&info.undo?2:1));
     }
     checkSafe(offset+n,'寫入偏移');maxWrite=Math.max(maxWrite,offset+n);
-    if(job && (count%10000===0))notify(job,inspection?'掃描補丁寫入紀錄':'寫入補丁紀錄',Math.min(95,10+70*(cur.pos-start)/(end-start||1)));
+    if(count%512===0){if(job)notify(job,inspection?'掃描補丁寫入紀錄':'寫入補丁紀錄',Math.min(95,10+70*(cur.pos-start)/(end-start||1)));if(LOCAL)await yieldTask(job);}
   }
+  if(ips&&!sawEOF)die('IPS／IPS32 缺少 EOF／EEOF 結束標記，補丁可能不完整。');
   if(ips && cur.pos!==cur.end)die('IPS 結束標記後包含未知資料。');
   if(ips&&count===0&&truncateSize===null)die('IPS 沒有有效紀錄。');
   if(!ips&&cur.pos!==cur.end)die('PPF 補丁紀錄長度不正確。');
   return {entryCount:count,maxWrite,truncateSize,bodyOffset:start,bodyEnd:end,targetSize:truncateSize};
 }
-async function verifyInput(rom,info,job,manualCrc=null,undo=false){
+async function verifyInput(rom,info,job,manualCrc=null,undo=false,knownCrc=null){
   let r={ready:true,kind:'warn',message:'此格式不內建原始 CRC32。請依補丁發布者說明確認版本、區域、映像格式與備份檔頭。',headerSkip:0,direction:'forward',actualCrc:null};
   if(info.type==='BPS'||info.type==='UPS'){
     notify(job,'逐區塊檢查原始檔 CRC32',0);
-    const full=await hashFile(rom,0,rom.size,job,0,75);r.actualCrc=full;
+    const full=knownCrc==null?await hashFile(rom,0,rom.size,job,0,75):knownCrc;r.actualCrc=full;
     const cases=[{size:info.sourceSize,crc:info.sourceCrc,direction:'forward'},...(info.type==='UPS'?[{size:info.targetSize,crc:info.targetCrc,direction:'reverse'}]:[])];
     for(let c of cases){if(rom.size===c.size&&full===c.crc){r.kind='ok';r.message='原始檔大小與 CRC32 完全符合補丁'+(c.direction==='reverse'?'（UPS 反向還原）':'')+'。';r.direction=c.direction;return r;}}
     for(let c of cases){if(rom.size===c.size+512){const stripped=await hashFile(rom,512,rom.size,job,75,95);if(stripped===c.crc){r.kind='ok';r.headerSkip=512;r.direction=c.direction;r.message='去除 512 bytes 備份器檔頭後，大小及 CRC32 符合；輸出不保留備份器檔頭。';return r;}}}
@@ -289,7 +345,7 @@ async function verifyInput(rom,info,job,manualCrc=null,undo=false){
   if(undo&&info.type==='PPF3')r.message='PPF3 還原使用補丁內的 Undo 資料；來源區塊只適用於正向套用，還原時不以該區塊判斷。';
   if(manualCrc!==null&&manualCrc!==undefined&&String(manualCrc).trim()){
     const want=String(manualCrc).trim().replace(/^(0x|CRC32\s*[:：])/i,'').toUpperCase();if(!/^[0-9A-F]{8}$/.test(want))die('手動 CRC32 請輸入 8 個十六進位字元。');
-    let actual=await hashFile(rom,0,rom.size,job,0,100);r.actualCrc=actual;
+    let actual=knownCrc==null?await hashFile(rom,0,rom.size,job,0,100):knownCrc;r.actualCrc=actual;
     if(crcHex(actual)!==want){r.ready=false;r.kind='bad';r.message='手動指定 CRC32 '+want+' 與目前檔案 '+crcHex(actual)+' 不符，已阻止套用。';}
     else{r.kind='ok';r.message='符合你輸入的原始 CRC32 '+want+'。'+(info.blockcheck?' PPF 區塊也符合。':'');}
   }
@@ -308,7 +364,7 @@ async function fillFromSource(rom,skip,sink,begin,length,job,reason='複製原�
   while(pos<begin+length){const n=Math.min(CHUNK,begin+length-pos);let b;
     if(pos>=effective)b=new Uint8Array(n);
     else{b=await sliceBytes(rom,skip+pos,skip+Math.min(pos+n,effective));if(b.length<n){let t=new Uint8Array(n);t.set(b);b=t;}}
-    await sink.write(b);pos+=n;if(job&&pos%(CHUNK*32)<CHUNK)notify(job,reason,18+55*pos/Math.max(1,begin+length));
+    await sink.write(b);pos+=n;if(job)notify(job,reason,18+55*pos/Math.max(1,begin+length));if(LOCAL)await yieldTask(job);
   }
 }
 async function applySparse(rom,patch,info,handle,job,undo=false){
@@ -319,7 +375,7 @@ async function applySparse(rom,patch,info,handle,job,undo=false){
   try{
     let data=null;
     if(writer){let sink=new Sink(writer);await fillFromSource(rom,0,sink,0,Math.min(outSize,rom.size),job);await sink.truncate(outSize);}
-    else{data=new Uint8Array(outSize);for(let p=0;p<Math.min(rom.size,outSize);p+=CHUNK)data.set(await sliceBytes(rom,p,Math.min(rom.size,outSize,p+CHUNK)),p);}
+    else{data=new Uint8Array(outSize);const limit=Math.min(rom.size,outSize);for(let p=0;p<limit;p+=CHUNK){data.set(await sliceBytes(rom,p,Math.min(limit,p+CHUNK)),p);notify(job,'複製原始檔',18+50*Math.min(limit,p+CHUNK)/Math.max(1,limit));if(LOCAL)await yieldTask(job);}}
     const c=new Cursor(patch,info.bodyOffset,info.bodyEnd);let entries=0;
     while(c.pos<c.end){
       let off,n,src;
@@ -334,14 +390,14 @@ async function applySparse(rom,patch,info,handle,job,undo=false){
       }
       if(off+n>outSize&&n>0){if(info.truncateSize!==null){const len=Math.max(0,outSize-off);src=src.subarray(0,len);}else die('補丁寫入超出目標檔案範圍。');}
       if(src.length){if(writer)await writer.write({type:'write',position:off,data:src});else data.set(src,off);}
-      entries++;if(entries%10000===0)notify(job,'套用 '+info.type+' 補丁',72+22*(c.pos-info.bodyOffset)/(info.bodyEnd-info.bodyOffset||1));
+      entries++;if(entries%512===0){notify(job,'套用 '+info.type+' 補丁',72+22*(c.pos-info.bodyOffset)/(info.bodyEnd-info.bodyOffset||1));if(LOCAL)await yieldTask(job);}
     }
     if(writer){await writer.close();let crc=null;if(outSize<=512*1024*1024){try{crc=await hashFile(await handle.getFile(),0,outSize,job,94,99);}catch(e){}}return {saved:true,size:outSize,crc,entries};}
-    return {saved:false,size:outSize,crc:crc32(data),buffers:[data.buffer],entries};
+    return {saved:false,size:outSize,crc:await crcOutput(data,job),buffers:[data.buffer],entries};
   }catch(e){if(writer)try{await writer.abort();}catch(ex){}throw e;}
 }
 async function applyBps(rom,patch,info,skip,handle,job){
-  if(info.targetSize>MEMORY_LIMIT)die('BPS 的輸出含目標回讀指令，目前限制 512 MiB；大型 ISO 請優先使用 PPF/IPS32 或 UPS 補丁。');
+  if(info.targetSize>MEMORY_LIMIT)die('BPS 的輸出含目標回讀指令，超過本裝置記憶體上限；大型 ISO 請使用桌面版。');
   const out=new Uint8Array(info.targetSize),p=new Cursor(patch,info.bodyOffset,info.bodyEnd);
   let outPos=0,srcRel=0,dstRel=0,actions=0,sourceLen=rom.size-skip;
   while(outPos<out.length){const v=await p.bpsVar(),cmd=v%4,len=Math.floor(v/4)+1;if(!Number.isSafeInteger(len)||outPos+len>out.length)die('BPS 指令輸出範圍異常。');
@@ -353,9 +409,9 @@ async function applyBps(rom,patch,info,skip,handle,job){
       // Overlapping copies are intentional and must be bytewise-forward.
       if(dstRel+len<=outPos)out.copyWithin(outPos,dstRel,dstRel+len);else for(let i=0;i<len;i++)out[outPos+i]=out[dstRel+i];dstRel+=len;
     }
-    outPos+=len;actions++;if(actions%1024===0)notify(job,'套用 BPS 補丁',18+65*outPos/Math.max(1,out.length));
+    outPos+=len;actions++;if(actions%512===0){notify(job,'套用 BPS 補丁',18+65*outPos/Math.max(1,out.length));if(LOCAL)await yieldTask(job);}
   }
-  if(p.pos!==info.bodyEnd)die('BPS 指令尾端有多餘或缺少資料。');const resultCrc=crc32(out);
+  if(p.pos!==info.bodyEnd)die('BPS 指令尾端有多餘或缺少資料。');const resultCrc=await crcOutput(out,job);
   if(resultCrc!==info.targetCrc)die('輸出 CRC32 不符：預期 '+crcHex(info.targetCrc)+'、實際 '+crcHex(resultCrc)+'。');
   if(handle){const writer=await handle.createWritable({keepExistingData:false});try{for(let i=0;i<out.length;i+=CHUNK)await writer.write(out.subarray(i,i+CHUNK));await writer.close();}catch(e){try{await writer.abort();}catch(x){}throw e;}return {saved:true,size:out.length,crc:resultCrc};}
   return {saved:false,size:out.length,crc:resultCrc,buffers:[out.buffer]};
@@ -381,7 +437,7 @@ async function applyUps(rom,patch,info,skip,direction,handle,job){
         }
         offset+=part.length;if(done){offset++;break;}
       }
-      if(++records%100===0)notify(job,'逐區塊套用 UPS 補丁',15+70*(p.pos-info.bodyOffset)/(info.bodyEnd-info.bodyOffset||1));
+      if(++records%100===0){notify(job,'逐區塊套用 UPS 補丁',15+70*(p.pos-info.bodyOffset)/(info.bodyEnd-info.bodyOffset||1));if(LOCAL)await yieldTask(job);}
     }
     await emitFromSource(targetSize);
     if(sink.pos!==targetSize)die('UPS 輸出長度異常：'+sink.pos+' / '+targetSize);
@@ -405,7 +461,7 @@ async function applyVcdiff(rom,patch,info,handle,job){
       const winFlags=await cursor.byte();if(winFlags&~7)die('VCDIFF 視窗使用未知旗標。');if((winFlags&3)===3)die('VCDIFF 視窗不能同時設 SOURCE 和 TARGET。');
       let segLen=0,segOff=0;if(winFlags&3){segLen=await cursor.vVar();segOff=await cursor.vVar();if((winFlags&1)&&segOff+segLen>rom.size)die('XDELTA 需要的原始檔資料範圍超出 ROM 大小。');if((winFlags&2)&&segOff+segLen>outTotal)die('XDELTA VCD_TARGET 指向尚未解碼的資料。');}
       const encodedLen=await cursor.vVar(),bodyStart=cursor.pos,targetLen=await cursor.vVar();
-      if(targetLen>MAX_WINDOW)die('XDELTA 單一視窗超過 128 MiB 安全上限。');
+      if(targetLen>MAX_WINDOW)die('XDELTA 單一視窗超過本裝置安全上限。');
       const indicator=await cursor.byte();if(indicator!==0)die('此 XDELTA 使用次級壓縮資料區，目前尚不支援。');
       const dLen=await cursor.vVar(),iLen=await cursor.vVar(),aLen=await cursor.vVar();
       const expectedAdler=(winFlags&4)?await cursor.be32():null;
@@ -413,15 +469,15 @@ async function applyVcdiff(rom,patch,info,handle,job){
       if(dLen+iLen+aLen>MAX_WINDOW*2)die('XDELTA 視窗指令資料超過安全上限。');
       const data=await cursor.take(dLen),inst=await cursor.take(iLen),addr=await cursor.take(aLen);
       let source;
-      if(winFlags&1){if(segLen>MAX_WINDOW)die('XDELTA 來源視窗超過 128 MiB 安全上限。');source=await sliceBytes(rom,segOff,segOff+segLen);}
-      else if(winFlags&2){if(segLen>MAX_WINDOW)die('XDELTA 目標參照視窗超過 128 MiB 安全上限。');
+      if(winFlags&1){if(segLen>MAX_WINDOW)die('XDELTA 來源視窗超過本裝置安全上限。');source=await sliceBytes(rom,segOff,segOff+segLen);}
+      else if(winFlags&2){if(segLen>MAX_WINDOW)die('XDELTA 目標參照視窗超過本裝置安全上限。');
         if(writer)die('大型檔案模式尚不支援 VCD_TARGET 跨視窗回讀；請使用沒有此指令的 XDELTA，或使用小於 512 MiB 的記憶體模式。');
         source=new Uint8Array(segLen);let from=segOff,to=segOff+segLen,base=0;
         for(const part of outputParts){let e=base+part.length,l=Math.max(from,base),r=Math.min(to,e);if(r>l)source.set(part.subarray(l-base,r-base),l-from);base=e;}
       }else source=new Uint8Array(0);
       const result=new Uint8Array(targetLen),near=new Uint32Array(4),same=new Uint32Array(3*256);
-      const dr={p:0},ir={p:0},ar={p:0};let here=0,nextNear=0;
-      while(here<targetLen){if(ir.p>=inst.length)die('VCDIFF 指令提前結束。');const op=inst[ir.p++];
+      const dr={p:0},ir={p:0},ar={p:0};let here=0,nextNear=0,opCount=0;
+      while(here<targetLen){if(++opCount%2048===0&&LOCAL){notify(job,'解碼 VCDIFF 指令',18+76*cursor.pos/patch.size);await yieldTask(job);}if(ir.p>=inst.length)die('VCDIFF 指令提前結束。');const op=inst[ir.p++];
         for(let [t,nn,mode] of CODE_TABLE[op]){
           let n=nn===0?arrVar(inst,ir,'VCDIFF 指令長度'):nn;if(!n||here+n>targetLen)die('VCDIFF 指令覆寫超出視窗。');
           if(t===1){if(dr.p+n>data.length)die('VCDIFF ADD 資料不足。');result.set(data.subarray(dr.p,dr.p+n),here);dr.p+=n;
@@ -441,23 +497,24 @@ async function applyVcdiff(rom,patch,info,handle,job){
       }
       if(dr.p!==data.length||ir.p!==inst.length||ar.p!==addr.length)die('VCDIFF 資料區未完全消耗，補丁可能損壞。');
       if(expectedAdler!==null&&adler32(result)!==expectedAdler)die('VCDIFF 視窗 Adler32 驗證失敗。');
-      if(!writer&&outTotal+targetLen>MEMORY_LIMIT)die('XDELTA 輸出超過 512 MiB；請在 Chrome/Edge 使用大型檔案直接另存。');
+      if(!writer&&outTotal+targetLen>MEMORY_LIMIT)die('XDELTA 輸出超過本裝置記憶體上限；請使用桌面 Chrome／Edge。');
       await sink.write(result);if(!writer)outputParts.push(result);outputCRC=crcStep(outputCRC,result);outTotal+=targetLen;
-      wins++;if(wins%2===0)notify(job,'解碼 XDELTA / VCDIFF 視窗 '+wins,18+76*cursor.pos/patch.size);
+      wins++;notify(job,'解碼 XDELTA / VCDIFF 視窗 '+wins,18+76*cursor.pos/patch.size);if(LOCAL)await yieldTask(job);
     }
     await sink.close();return {saved:!!writer,size:outTotal,crc:(outputCRC^0xffffffff)>>>0,buffers:writer?undefined:sink.parts.map(x=>x.buffer),windows:wins};
   }catch(e){await sink.abort();throw e;}
 }
 let taskSerial=0;
 self.onmessage=async ({data:m})=>{
+ if(m.kind==='cancelHash'){if(activeHashes.has(m.job))cancelledHashes.add(m.job);return;}
  try{
    if(m.kind==='inspectRom'){const info=await identify(m.file);self.postMessage({kind:'romInfo',job:m.job,info});return;}
    if(m.kind==='inspectPatch'){const info=await inspectPatch(m.file,m.job);self.postMessage({kind:'patchInfo',job:m.job,info});return;}
    if(m.kind==='validate'){
-     const info={...m.info,_patchFile:m.patch};const r=await verifyInput(m.rom,info,m.job,m.manualCrc,m.undo);
+     const info={...m.info,_patchFile:m.patch};const r=await verifyInput(m.rom,info,m.job,m.manualCrc,m.undo,m.knownCrc);
      self.postMessage({kind:'validation',job:m.job,result:r});return;
    }
-   if(m.kind==='hashRom'){const crc=await hashFile(m.rom,0,m.rom.size,m.job);self.postMessage({kind:'romCrc',job:m.job,crc});return;}
+   if(m.kind==='hashRom'){activeHashes.add(m.job);try{const crc=await hashFile(m.rom,0,m.rom.size,m.job);self.postMessage({kind:'romCrc',job:m.job,crc});}finally{activeHashes.delete(m.job);cancelledHashes.delete(m.job);}return;}
    if(m.kind==='apply'){
      const info={...m.info,_patchFile:m.patch};const check=await verifyInput(m.rom,info,m.job,m.manualCrc,m.undo);
      if(!check.ready)die(check.message);if(m.rom.size>MEMORY_LIMIT&&!m.handle)die('大型檔案需要支援直接儲存的瀏覽器。');
@@ -473,7 +530,7 @@ self.onmessage=async ({data:m})=>{
    die('不支援的操作。');
  }catch(e){self.postMessage({kind:'error',scope:m.kind,job:m.job,message:e instanceof Error?e.message:String(e)});}
 };
-
+}
 </script>
 <script>
 // ROM Patch Studio V2.1.5 - global Google Sheets load counter.
@@ -678,7 +735,8 @@ self.onmessage=async ({data:m})=>{
     }
   });
 })();
-
+</script>
+<script>
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -689,32 +747,80 @@ self.onmessage=async ({data:m})=>{
     'BA595897':{name:'Honoo no Toukyuuji - Dodge Danpei (Japan)',platform:'Nintendo Game Boy',hint:'No-Intro CRC32 比對'}
   };
   const state={rom:null,patch:null,romInfo:null,patchInfo:null,validation:null,romError:null,patchError:null,busy:false,pending:{rom:'',patch:'',verify:'',hash:'',apply:''},seq:0,url:null,lastSuggested:'',romHandle:null,saveDirHandle:null};
-  let worker,workerUrl;
-  try{workerUrl=URL.createObjectURL(new Blob([$('worker-source').textContent],{type:'text/javascript'}));worker=new Worker(workerUrl);}
-  catch(e){setMessage('bad','此瀏覽器無法啟動本機工作執行緒。請使用最新版 Chrome／Edge，直接開啟 HTML。');return;}
-  window.addEventListener('beforeunload',()=>{if(state.url)URL.revokeObjectURL(state.url);if(workerUrl)URL.revokeObjectURL(workerUrl);});
+  const mobile=!!((navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+  const MEMORY_CAP=(mobile?128:512)*1024*1024;
+  let directAvailable=!mobile&&typeof window.showSaveFilePicker==='function';
+  state.outputBlob=null;
+  state.hashPercent=0;state.hashError=null;
+  if(mobile){
+    document.body.classList.add('mobile-mode');
+    $('mobileFlow').hidden=false;
+    for(const kind of ['rom','patch']){const input=$(kind+'Input'),zone=$(kind+'Drop');input.hidden=false;input.classList.add('mobile-file');input.removeAttribute('accept');zone.querySelector('strong').textContent=kind==='rom'?'點選選擇原始遊戲檔':'點選選擇補丁檔';}
+    $('riskLabel').classList.add('mobile-risk');$('notice').insertAdjacentElement('afterend',$('riskLabel'));
+  }
+  function engineIndicator(text){$('engineStatus').textContent=text;}
+  function makeTransport(){
+    let native=null,nativeUrl=null,localScope=null,epoch=0,closed=false;
+    const jobs=new Map(),listeners=[];
+    function cleanupNative(){if(native){try{native.terminate();}catch(e){}native=null;}if(nativeUrl){URL.revokeObjectURL(nativeUrl);nativeUrl=null;}}
+    function finish(job){const entry=jobs.get(job);if(entry){clearTimeout(entry.timer);jobs.delete(job);}return entry;}
+    function emit(m){for(const fn of listeners){try{fn({data:m});}catch(e){console.error('[ROM Patch Studio UI]',e);if(m.job===state.pending.apply){state.pending.apply='';lock(false);}setMessage('bad','無法更新結果畫面：'+(e.message||String(e))+'。請重新選取檔案。');}}}
+    function receive(m,g){if(closed||g!==epoch||!m||!jobs.has(m.job))return;const entry=jobs.get(m.job);if(m.kind==='progress'){arm(entry);emit(m);return;}finish(m.job);emit(m);}
+    function arm(entry){clearTimeout(entry.timer);if(localScope&&entry.message.kind==='apply'&&entry.message.handle)return;
+      const ms=entry.message.kind==='apply'?180000:90000;
+      entry.timer=setTimeout(()=>{if(!jobs.has(entry.message.job))return;if(native){fallback('背景工作執行緒回應逾時');return;}finish(entry.message.job);emit({kind:'error',scope:entry.message.kind,job:entry.message.job,message:'讀取或處理逾時，請重新選取本機檔案；若檔案很大請改用桌面版。'});},ms);
+    }
+    function runLocal(entry){const g=epoch;setTimeout(()=>{if(closed||g!==epoch||!jobs.has(entry.message.job))return;Promise.resolve(localScope.onmessage({data:entry.message})).catch(e=>receive({kind:'error',scope:entry.message.kind,job:entry.message.job,message:e.message||String(e)},g));},0);}
+    function startLocal(reason){const g=++epoch;localScope={onmessage:null,postMessage:m=>receive(m,g),isCanceled:job=>closed||g!==epoch||!jobs.has(job)};romPatchEngine(localScope,{local:true,mobile});engineIndicator(mobile?'手機相容模式：本機分段讀取，無須背景 Worker。':'本機相容模式'+(reason?'（'+reason+'）':''));}
+    function fallback(reason){if(closed||!native)return;const waiting=Array.from(jobs.values());cleanupNative();startLocal(reason);for(const entry of waiting){if(!jobs.has(entry.message.job))continue;if(entry.message.kind==='apply'&&entry.message.handle){finish(entry.message.job);emit({kind:'error',scope:'apply',job:entry.message.job,message:'背景儲存已中止：'+reason+'。請確認輸出檔狀態後重新套用；不會自動重複寫入。'});}else{arm(entry);runLocal(entry);}}}
+    if(mobile||typeof Worker!=='function'){startLocal();}
+    else{try{const g=++epoch;const code='('+romPatchEngine.toString()+')(self,{local:false,mobile:false});';nativeUrl=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));native=new Worker(nativeUrl);native.addEventListener('message',e=>receive(e.data,g));native.addEventListener('error',e=>{e.preventDefault();if(g===epoch)fallback(e.message||'背景執行緒無法啟動');});native.addEventListener('messageerror',()=>{if(g===epoch)fallback('背景執行緒無法傳輸檔案');});engineIndicator('背景工作執行緒模式：檔案只在本機處理。');}catch(e){cleanupNative();startLocal(e.message||'Worker 不可用');}}
+    return {addEventListener(type,fn){if(type==='message')listeners.push(fn);},postMessage(message){if(closed)return;const entry={message,timer:null};jobs.set(message.job,entry);arm(entry);if(native){try{native.postMessage(message);}catch(e){fallback(e.message||'檔案傳輸失敗');}}else runLocal(entry);},cancel(job){if(job){const entry=finish(job);if(native&&entry&&entry.message.kind==='hashRom'){try{native.postMessage({kind:'cancelHash',job});}catch(e){}}}},close(){closed=true;++epoch;for(const job of Array.from(jobs.keys()))finish(job);cleanupNative();}};
+  }
+  const worker=makeTransport();
+  window.addEventListener('beforeunload',()=>{if(state.url)URL.revokeObjectURL(state.url);worker.close();});
   function safeName(name){return (name||'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/[.\s]+$/g,'').trim().slice(0,220);}
   function stem(n){return (n||'').replace(/\.(bps|ups|ips32|ips|ppf|xdelta|vcdiff|delta)$/i,'').replace(/[\s_\-\.]+(?:Chinese|Traditional|Translation|Patch|Hack|CHT|TW|繁體|繁中|漢化)(?:[\s_\-\.]+v?\d+(?:\.\d+)*)?.*$/i,'').trim() || (n||'').replace(/\.[^.]+$/,'');}
   function suggestedName(){if(!state.rom)return '';const name=state.rom.name;const i=name.lastIndexOf('.');const ext=i>=0?name.slice(i):'.rom';const base=i>=0?name.slice(0,i):name;
     if(state.patch){const p=state.patch.name.replace(/\.(bps|ups|ips32|ips|ppf|xdelta|vcdiff|delta)$/i,'');if(p.toLowerCase().startsWith(base.toLowerCase())&&p.length>base.length&&p.length-base.length<80)return safeName(p+ext);}
     return safeName(base+'_patched'+ext);
   }
-  function currentName(){let n=safeName($('outputName').value)||state.lastSuggested||'patched.rom';if(!/\.[a-z0-9]{1,10}$/i.test(n)){let ext=/\.[a-z0-9]{1,10}$/i.exec(state.rom?.name||'')?.[0]||'.rom';n+=ext;}return n;}
+  function currentName(){let n=safeName($('outputName').value)||state.lastSuggested||'patched.rom';if(!/\.[a-z0-9]{1,10}$/i.test(n)){let match=/\.[a-z0-9]{1,10}$/i.exec((state.rom&&state.rom.name)||'');let ext=match?match[0]:'.rom';n+=ext;}return n;}
   function setSuggested(force=true){let n=suggestedName(),field=$('outputName');if(force||!field.value||field.value===state.lastSuggested)field.value=n;state.lastSuggested=n;$('downloadBtn').download=currentName();}
   function setMessage(kind,message){const box=$('notice');box.className='notice '+(kind||'');$('noticeSymbol').textContent=kind==='good'?'✓':kind==='bad'?'✕':kind==='warn'?'!':'i';$('noticeText').textContent=message;}
   function progress(message,percent=0){$('progress').classList.add('show');$('progressText').textContent=message;$('progressPct').textContent=percent+'%';$('progressBar').style.width=percent+'%';}
-  function clearResult(){if(state.url)URL.revokeObjectURL(state.url);state.url=null;let a=$('downloadBtn');a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;a.hidden=true;$('result').classList.remove('show');$('progress').classList.remove('show');}
-  function displayFile(kind){const f=state[kind],box=$(kind+'FileBox');box.classList.toggle('show',!!f);if(!f)return;$(kind+'FileName').textContent=f.name;$(kind+'FileDetails').textContent=sizes(f.size)+' · 正在讀取…';}
+  function clearResult(){if(state.url)URL.revokeObjectURL(state.url);state.url=null;state.outputBlob=null;$('shareBtn').hidden=true;let a=$('downloadBtn');a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;a.hidden=true;$('result').classList.remove('show');$('progress').classList.remove('show');}
+  function updateRomCrc(){
+    const box=$('romCrcBox'),value=$('romCrcValue'),hint=$('romCrcHint'),bar=$('romCrcProgress');
+    box.hidden=!state.rom;
+    if(!state.rom){value.textContent='—';box.dataset.status='waiting';bar.hidden=true;bar.setAttribute('aria-valuenow','0');$('romCrcBar').style.width='0%';hint.textContent='完整原始檔（含檔頭，如有）';return;}
+    const waiting=!!state.pending.hash,crc=state.romInfo&&state.romInfo.crc;
+    bar.hidden=!waiting;bar.setAttribute('aria-valuenow',String(state.hashPercent));$('romCrcBar').style.width=state.hashPercent+'%';
+    if(waiting){box.dataset.status='waiting';value.textContent='計算中…';hint.textContent='已讀取 '+state.hashPercent+'% · 分段計算完整原始檔';}
+    else if(crc!=null){box.dataset.status='ready';value.textContent=hex(crc);hint.textContent='完整原始檔（含檔頭，如有）';}
+    else if(state.hashError||state.romError){box.dataset.status='error';value.textContent='計算失敗';hint.textContent=state.hashError?state.hashError+' 可重新計算或重新選檔。':'原始檔讀取失敗，請重新選檔。';}
+    else{box.dataset.status='waiting';value.textContent='準備中…';hint.textContent='辨識檔案後自動計算 CRC32';}
+  }
+  function startRomHash(){
+    if(!state.rom||!state.romInfo||state.busy||state.pending.hash)return;
+    worker.cancel(state.pending.verify);state.pending.verify='';state.validation=null;
+    state.hashError=null;state.hashPercent=0;delete state.romInfo.crc;
+    state.pending.hash='hash-'+(++state.seq);render();
+    worker.postMessage({kind:'hashRom',rom:state.rom,job:state.pending.hash});
+  }
+  function displayFile(kind){const f=state[kind],box=$(kind+'FileBox');box.classList.toggle('show',!!f);if(!f){if(kind==='rom')updateRomCrc();return;}$(kind+'FileName').textContent=f.name;$(kind+'FileDetails').textContent=sizes(f.size)+' · 正在讀取…';if(kind==='rom')updateRomCrc();}
   function setFile(kind,file,handle=null){if(!file||state.busy)return;
+    worker.cancel(state.pending[kind]);worker.cancel(state.pending.verify);if(kind==='rom'){worker.cancel(state.pending.hash);state.pending.hash='';state.hashError=null;state.hashPercent=0;}$('ackRisk').checked=false;
     state[kind]=file;
-    if(kind==='rom')state.romHandle=handle?.kind==='file'?handle:null;
+    if(kind==='rom')state.romHandle=handle&&handle.kind==='file'?handle:null;
     state[kind+'Info']=null;state[kind+'Error']=null;state.validation=null;state.pending.verify='';state.pending[kind]=kind+'-'+(++state.seq);
     clearResult();displayFile(kind);setSuggested(false);render();
-    // A single accepted file selection counts once; no filename, path, or file content is sent.
-    window.romPatchCounter?.recordFileLoad(kind);
     worker.postMessage({kind:kind==='rom'?'inspectRom':'inspectPatch',job:state.pending[kind],file});
+    // Preserve the existing load-count protocol, but never let a counter error block a patch.
+    setTimeout(()=>{try{if(window.romPatchCounter)window.romPatchCounter.recordFileLoad(kind);}catch(e){console.warn('[ROM Patch Studio Counter]',e);}},0);
   }
   function clearFile(kind){if(state.busy)return;
+    worker.cancel(state.pending[kind]);worker.cancel(state.pending.verify);if(kind==='rom'){worker.cancel(state.pending.hash);state.pending.hash='';state.hashError=null;state.hashPercent=0;}$('ackRisk').checked=false;
     state[kind]=null;if(kind==='rom')state.romHandle=null;
     state[kind+'Info']=null;state[kind+'Error']=null;state.pending[kind]='';state.pending.verify='';state.validation=null;
     $(kind+'Input').value='';clearResult();displayFile(kind);setSuggested(true);render();}
@@ -724,21 +830,22 @@ self.onmessage=async ({data:m})=>{
     // showSaveFilePicker.startIn opens the save dialog in the source file's directory.
     const choose=async()=>{
       if(state.busy)return;
-      if(kind==='rom' && typeof window.showOpenFilePicker==='function'){
+      if(kind==='rom' && !mobile && typeof window.showOpenFilePicker==='function'){
         try{
           const [handle]=await window.showOpenFilePicker({id:'rom-patch-source-open',multiple:false});
-          if(handle?.kind!=='file')return;
+          if(!handle||handle.kind!=='file')return;
           const file=await handle.getFile();
           setFile(kind,file,handle);
         }catch(err){
-          if(err?.name==='AbortError')return;
-          setMessage('warn','原生選檔視窗無法使用：'+(err?.message||'不明錯誤')+'。可改用下方的一般選檔，或拖曳檔案。');
+          if((err&&err.name)==='AbortError')return;
+          setMessage('warn','原生選檔視窗無法使用：'+((err&&err.message)||'不明錯誤')+'。可改用下方的一般選檔，或拖曳檔案。');
         }
       }else{input.value='';input.click();}
     };
     zone.addEventListener('click',choose);
     zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
-    input.addEventListener('change',()=>setFile(kind,input.files?.[0]));
+    input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(file)setFile(kind,file);});
+    if(mobile)input.addEventListener('click',()=>{if(!state.busy)input.value='';});
     let enters=0;
     zone.addEventListener('dragenter',e=>{e.preventDefault();enters++;zone.classList.add('over');});
     zone.addEventListener('dragover',e=>{e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';zone.classList.add('over');});
@@ -746,11 +853,11 @@ self.onmessage=async ({data:m})=>{
     zone.addEventListener('drop',async e=>{
       e.preventDefault();enters=0;zone.classList.remove('over');
       if(state.busy)return;
-      const f=e.dataTransfer?.files?.[0];if(!f)return;
+      const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;
       let pendingHandle=null;
       // This API must be called synchronously within the drop event, before awaiting.
       if(kind==='rom'){
-        try{const item=e.dataTransfer?.items?.[0];if(item?.getAsFileSystemHandle)pendingHandle=item.getAsFileSystemHandle();}
+        try{const item=e.dataTransfer&&e.dataTransfer.items&&e.dataTransfer.items[0];if(item&&item.getAsFileSystemHandle)pendingHandle=item.getAsFileSystemHandle();}
         catch(_e){}
       }
       let handle=null;
@@ -765,63 +872,64 @@ self.onmessage=async ({data:m})=>{
   $('romLegacyPick').addEventListener('click',()=>{if(state.busy)return;const el=$('romInput');el.value='';el.click();});
   $('removeRom').addEventListener('click',()=>clearFile('rom'));$('removePatch').addEventListener('click',()=>clearFile('patch'));
   $('outputName').addEventListener('input',()=>{$('downloadBtn').download=currentName();render();});
-  $('manualCrc').addEventListener('change',()=>{if(state.patchInfo?.validation==='crc32')return;state.validation=null;clearResult();requestValidation();});
+  $('manualCrc').addEventListener('change',()=>{if((state.patchInfo&&state.patchInfo.validation)==='crc32')return;state.validation=null;clearResult();requestValidation();});
   $('undoPpf').addEventListener('change',()=>{state.validation=null;clearResult();requestValidation();});
   $('ackRisk').addEventListener('change',render);
   $('directSave').addEventListener('change',()=>{clearResult();render();});
   $('saveMode').addEventListener('change',()=>{render();});
   $('chooseSaveFolder').addEventListener('click',async()=>{
-    if(state.busy||typeof window.showDirectoryPicker!=='function')return;
+    if(state.busy||!directAvailable||typeof window.showDirectoryPicker!=='function')return;
     try{
       const options={id:'rom-patch-custom-directory',mode:'readwrite'};
       if(state.saveDirHandle||state.romHandle)options.startIn=state.saveDirHandle||state.romHandle;
       state.saveDirHandle=await window.showDirectoryPicker(options);
       $('saveMode').value='custom';render();
-    }catch(err){if(err?.name!=='AbortError')setMessage('warn','選擇目錄未完成：'+(err?.message||'請在另存視窗內直接選擇目的地。'));}
+    }catch(err){if((err&&err.name)!=='AbortError')setMessage('warn','選擇目錄未完成：'+((err&&err.message)||'請在另存視窗內直接選擇目的地。'));}
   });
-  if(typeof window.showSaveFilePicker!=='function'){
+  if(!directAvailable){
     $('directSave').checked=false;$('directSave').disabled=true;
   }
   function saveLocationHint(){
     const custom=$('saveMode').value==='custom';
-    $('chooseSaveFolder').hidden=!custom;
-    $('chooseSaveFolder').disabled=state.busy||typeof window.showDirectoryPicker!=='function';
+    $('chooseSaveFolder').hidden=!custom||!directAvailable;
+    $('chooseSaveFolder').disabled=state.busy||!directAvailable||typeof window.showDirectoryPicker!=='function';
+    $('directSave').disabled=state.busy||!directAvailable;$('saveMode').disabled=state.busy||!directAvailable;if(!directAvailable)$('directSave').checked=false;
     let msg;
-    if(typeof window.showSaveFilePicker!=='function')msg='此瀏覽器不支援直接選擇儲存目錄；小檔案會使用瀏覽器的預設下載位置。請改用桌面版 Chrome／Edge。';
+    if(!directAvailable)msg=mobile?'手機使用瀏覽器下載或「分享／儲存至檔案」，不需要選擇電腦資料夾。':'此瀏覽器使用瀏覽器預設下載位置；大型檔案請使用桌面版 Chrome／Edge。';
     else if(custom)msg=state.saveDirHandle?'已選擇「'+state.saveDirHandle.name+'」作為起始資料夾；最後仍可在另存視窗中改變位置。':'按「選擇輸出資料夾」設定位置，或於系統另存視窗自行選擇。';
     else if(state.romHandle)msg='已取得原始 ROM 的檔案控制代碼：另存視窗將優先開啟 ROM 所在資料夾；仍可改選位置。';
     else if(state.rom)msg='本次載入未取得原始資料夾權限（可能是拖曳或一般選檔）。請重新點選 ROM 載入區的「選擇遊戲檔案」，或改用「自選其他資料夾」。';
     else msg='使用上方的「選擇遊戲檔案」開啟 ROM；另存視窗會優先顯示原始 ROM 所在資料夾。';
     $('saveLocationStatus').textContent=msg;
   }
-  function lock(on){state.busy=on;['romInput','patchInput','removeRom','removePatch','manualCrc','undoPpf','ackRisk','directSave','saveMode','chooseSaveFolder','romLegacyPick'].forEach(id=>$(id).disabled=on);['romDrop','patchDrop'].forEach(id=>{$(id).style.pointerEvents=on?'none':'';$(id).setAttribute('aria-disabled',String(on));});$('hashBtn').disabled=on||!state.rom;$('applyBtn').textContent=on?'正在處理補丁…':'開始套用補丁';render();}
-  function requestValidation(){if(!state.romInfo||!state.patchInfo||!state.rom||!state.patch||state.romError||state.patchError||state.romInfo.blocked||state.patchInfo.blocked)return;
-    state.validation=null;state.pending.verify='verify-'+(++state.seq);const manual=state.patchInfo.validation==='crc32'?'':$('manualCrc').value;
-    worker.postMessage({kind:'validate',job:state.pending.verify,rom:state.rom,patch:state.patch,info:state.patchInfo,manualCrc:manual,undo:$('undoPpf').checked});render();
+  function lock(on){state.busy=on;['romInput','patchInput','removeRom','removePatch','manualCrc','undoPpf','ackRisk','directSave','saveMode','chooseSaveFolder','romLegacyPick'].forEach(id=>$(id).disabled=on);['romDrop','patchDrop'].forEach(id=>{$(id).style.pointerEvents=on?'none':'';$(id).setAttribute('aria-disabled',String(on));});$('hashBtn').disabled=on||!state.romInfo||!!state.pending.hash;$('applyBtn').textContent=on?'正在處理補丁…':'開始套用補丁';render();}
+  function requestValidation(){if(state.pending.hash||!state.romInfo||!state.patchInfo||!state.rom||!state.patch||state.romError||state.patchError||state.romInfo.blocked||state.patchInfo.blocked)return;
+    worker.cancel(state.pending.verify);state.validation=null;state.pending.verify='verify-'+(++state.seq);const manual=state.patchInfo.validation==='crc32'?'':$('manualCrc').value;
+    worker.postMessage({kind:'validate',job:state.pending.verify,rom:state.rom,patch:state.patch,info:state.patchInfo,knownCrc:state.romInfo.crc,manualCrc:manual,undo:$('undoPpf').checked});render();
   }
   function shouldSaveDirectly(p=state.patchInfo,v=state.validation){
     if(!p||!state.rom)return false;
-    if($('directSave').checked)return true;
-    const size=p.type==='BPS'?p.targetSize:p.type==='UPS'?(v?.direction==='reverse'?p.sourceSize:p.targetSize):p.type==='VCDIFF'?null:(p.truncateSize??Math.max(state.rom.size,p.maxWrite||0));
-    return state.rom.size>512*1024*1024||(size!==null&&size>512*1024*1024);
+    if(directAvailable&&$('directSave').checked)return true;
+    const size=p.type==='BPS'?p.targetSize:p.type==='UPS'?((v&&v.direction)==='reverse'?p.sourceSize:p.targetSize):p.type==='VCDIFF'?null:(p.truncateSize!=null?p.truncateSize:Math.max(state.rom.size,p.maxWrite||0));
+    return state.rom.size>MEMORY_CAP||(size!==null&&size>MEMORY_CAP);
   }
   function isReady(){const p=state.patchInfo,r=state.romInfo,v=state.validation;
-    if(!p||!r||!v||!v.ready||p.blocked||r.blocked||state.busy||!state.rom||!state.patch)return false;
+    if(!p||!r||!v||!v.ready||p.blocked||r.blocked||state.busy||state.pending.hash||!state.rom||!state.patch)return false;
     if(v.kind==='warn'&&!$('ackRisk').checked)return false;
     const n=currentName();if(n.toLowerCase()===state.rom.name.toLowerCase())return false;
-    const size=p.type==='BPS'?p.targetSize:p.type==='UPS'?(v.direction==='reverse'?p.sourceSize:p.targetSize):p.type==='VCDIFF'?null:(p.truncateSize??Math.max(state.rom.size,p.maxWrite||0));
-    if(p.type==='BPS'&&size>512*1024*1024)return false;
-    if(shouldSaveDirectly(p,v)&&typeof window.showSaveFilePicker!=='function')return false;
+    const size=p.type==='BPS'?p.targetSize:p.type==='UPS'?(v.direction==='reverse'?p.sourceSize:p.targetSize):p.type==='VCDIFF'?null:(p.truncateSize!=null?p.truncateSize:Math.max(state.rom.size,p.maxWrite||0));
+    if(p.type==='BPS'&&size>MEMORY_CAP)return false;
+    if(shouldSaveDirectly(p,v)&&!directAvailable)return false;
     return true;
   }
-  function render(){saveLocationHint();const p=state.patchInfo,r=state.romInfo,v=state.validation;
+  function render(){saveLocationHint();updateRomCrc();const p=state.patchInfo,r=state.romInfo,v=state.validation;
     $('detailsGrid').hidden=!p;$('emptyInfo').hidden=!!p;$('formatTag').textContent=p?p.type:'尚未載入';
-    $('undoLabel').hidden=!(p?.type==='PPF3'&&p.undo);
+    $('undoLabel').hidden=!((p&&p.type)==='PPF3'&&p.undo);
     $('manualCrc').disabled=state.busy||!p||p.validation==='crc32';
     $('riskLabel').hidden=!(p&&v&&v.kind==='warn');
-    $('hashBtn').disabled=state.busy||!state.rom;
-    if(p){const k=p.sourceCrc==null?null:known[hex(p.sourceCrc)];$('gameName').textContent=k?.name||stem(state.patch?.name);$('gameSource').textContent=k?'依內建 No-Intro CRC32 對照辨識':'僅依補丁檔名推定，並非驗證過的遊戲識別';
-      $('platform').textContent=k?.platform||r?.platform||'尚未確定';$('patchType').textContent=p.type==='VCDIFF'?'XDELTA／VCDIFF':p.type;
+    $('hashBtn').disabled=state.busy||!state.romInfo||!!state.pending.hash;
+    if(p){const k=p.sourceCrc==null?null:known[hex(p.sourceCrc)];$('gameName').textContent=(k&&k.name)||stem(state.patch&&state.patch.name);$('gameSource').textContent=k?'依內建 No-Intro CRC32 對照辨識':'僅依補丁檔名推定，並非驗證過的遊戲識別';
+      $('platform').textContent=(k&&k.platform)||(r&&r.platform)||'尚未確定';$('patchType').textContent=p.type==='VCDIFF'?'XDELTA／VCDIFF':p.type;
       $('expectedCrc').textContent=hex(p.sourceCrc);$('expectedSize').textContent=sizes(p.sourceSize);$('targetCrc').textContent=hex(p.targetCrc);$('targetSize').textContent=p.type==='IPS'||p.type==='IPS32'?(p.truncateSize==null?'依原始大小／補丁寫入範圍決定':sizes(p.truncateSize)):sizes(p.targetSize);
       $('verifyMode').textContent=p.validation==='crc32'?'來源／輸出 CRC32':p.validation==='block'?'PPF 原始區塊'+(p.sourceSize!==null?'＋大小':''):'無內建 CRC32';
       $('patchRecords').textContent=(p.entryCount==null?'格式專屬指令':p.entryCount.toLocaleString('en-US')+' 筆')+(p.undo?' · 可還原':'');
@@ -832,51 +940,57 @@ self.onmessage=async ({data:m})=>{
     let kind='info',message='請選擇原始 ROM／ISO 與補丁檔。';
     if(state.patchError){kind='bad';message=state.patchError;}
     else if(state.romError){kind='bad';message=state.romError;}
-    else if(r?.blocked){kind='bad';message=r.blocked;}
-    else if(p?.blocked){kind='bad';message=p.blocked;}
+    else if(r&&r.blocked){kind='bad';message=r.blocked;}
+    else if(p&&p.blocked){kind='bad';message=p.blocked;}
     else if(state.patch&&!p){message='正在讀取補丁格式、檢查紀錄與校驗碼…';}
     else if(state.rom&&!r){message='正在辨識原始遊戲檔…';}
+    else if(state.pending.hash){message='正在自動計算原始檔 CRC32，可同時選取補丁。';}
     else if(!state.patch&&!state.rom){message='請選擇原始 ROM／ISO 與補丁檔。';}
-    else if(!state.patch||!state.rom){message='已載入其中一個檔案；請再載入另一個檔案。';}
+    else if(!state.patch||!state.rom){message=state.rom&&r&&r.crc!=null?'原始檔 CRC32 已計算完成，請選取補丁。':'已載入其中一個檔案；請再載入另一個檔案。';}
     else if(!v){message='正在驗證原始檔與補丁相容性…';}
     else{kind=v.kind==='ok'?'good':v.kind;message=v.message;
-      if(v.ready&&v.kind==='warn'&&!$('ackRisk').checked)message+=' 請勾選確認後再開始。';
+      if(v.ready&&v.kind==='warn'&&!$('ackRisk').checked)message+=' 檔案已讀取完成，並非卡住；請勾選版本確認後再開始。';
       if(currentName().toLowerCase()===state.rom.name.toLowerCase()){kind='bad';message='輸出檔名不能與原始檔相同，避免意外覆蓋。請修改輸出檔名。';}
-      if(p?.type==='BPS'&&p.targetSize>512*1024*1024){kind='bad';message='BPS 輸出超過目前的 512 MiB 目標記憶體上限。';}
-      if(typeof window.showSaveFilePicker!=='function'&&shouldSaveDirectly(p,v)){kind='bad';message='此瀏覽器不支援大型檔案直接另存，請使用最新版桌面 Chrome／Edge。';}
+      if((p&&p.type)==='BPS'&&p.targetSize>MEMORY_CAP){kind='bad';message='BPS 輸出超過目前的 '+(mobile?128:512)+' MiB 記憶體上限。';}
+      if(!directAvailable&&shouldSaveDirectly(p,v)){kind='bad';message='檔案超過此瀏覽器 '+(mobile?128:512)+' MiB 的記憶體處理上限，請使用桌面版 Chrome／Edge 的直接另存功能。';}
     }
     if(!state.busy)setMessage(kind,message);
     $('applyBtn').disabled=!isReady();
+    if(mobile){const flow=$('mobileFlowText'),btn=$('mobileFlowBtn');btn.hidden=true;flow.textContent=state.busy?'正在套用補丁，請勿關閉頁面。':message;
+      if(!state.busy&&v&&v.ready&&p&&r&&kind!=='bad'&&!state.pending.hash){btn.hidden=false;btn.textContent=v.kind==='warn'&&!$('ackRisk').checked?'前往確認原始版本':'前往套用補丁';}
+      if(state.url){flow.textContent='補丁已完成，可下載或儲存至檔案。';btn.hidden=false;btn.textContent='前往下載';}
+    }
     const direct=shouldSaveDirectly(p,v);
     $('saveHint').textContent=direct?'按下「開始套用補丁」時將先開啟系統另存視窗，確認儲存位置後開始處理。大型 ISO／BIN 仍採分段寫入；來源 ROM 絕不會被自動覆蓋。':'目前使用備用瀏覽器下載模式：完成後點選「下載完成的 ROM／ISO」，實際下載目錄由瀏覽器設定決定。';
   }
+  $('mobileFlowBtn').addEventListener('click',()=>{const dest=state.url?$('downloadBtn'):(state.validation&&state.validation.kind==='warn'&&!$('ackRisk').checked?$('riskLabel'):$('applyBtn'));dest.scrollIntoView({block:'center',behavior:'smooth'});});
   worker.addEventListener('message',e=>{const m=e.data;
-    if(m.kind==='progress'){const current=[state.pending.patch,state.pending.verify,state.pending.apply,state.pending.hash];if(!current.includes(m.job))return;progress(m.message,m.percent);return;}
-    if(m.kind==='romInfo'){if(state.pending.rom!==m.job)return;state.romInfo=m.info;$('romFileDetails').textContent=sizes(m.info.size)+' · '+m.info.platform;requestValidation();render();return;}
+    if(m.kind==='progress'){if(m.job===state.pending.hash){state.hashPercent=m.percent;updateRomCrc();return;}const current=[state.pending.patch,state.pending.verify,state.pending.apply];if(!current.includes(m.job))return;progress(m.message,m.percent);return;}
+    if(m.kind==='romInfo'){if(state.pending.rom!==m.job)return;state.romInfo=m.info;$('romFileDetails').textContent=sizes(m.info.size)+' · '+m.info.platform;startRomHash();render();return;}
     if(m.kind==='patchInfo'){if(state.pending.patch!==m.job)return;state.patchInfo=m.info;$('patchFileDetails').textContent=sizes(state.patch.size)+' · '+m.info.type+(m.info.validation==='crc32'?' · 補丁 CRC32 通過':'');requestValidation();render();return;}
-    if(m.kind==='validation'){if(state.pending.verify!==m.job)return;state.validation=m.result;if(m.result.actualCrc!=null){state.romInfo.crc=m.result.actualCrc;$('romFileDetails').textContent=sizes(state.rom.size)+' · CRC32: '+hex(m.result.actualCrc)+' · '+state.romInfo.platform;}render();return;}
-    if(m.kind==='romCrc'){if(state.pending.hash!==m.job)return;state.romInfo.crc=m.crc;$('romFileDetails').textContent=sizes(state.rom.size)+' · CRC32: '+hex(m.crc)+' · '+state.romInfo.platform;setMessage('good','原始檔 CRC32 計算完成：'+hex(m.crc)+'。');return;}
+    if(m.kind==='validation'){if(state.pending.verify!==m.job)return;state.validation=m.result;if(m.result.actualCrc!=null){state.romInfo.crc=m.result.actualCrc;state.hashError=null;state.hashPercent=100;}render();return;}
+    if(m.kind==='romCrc'){if(state.pending.hash!==m.job||!state.romInfo||!state.rom)return;state.pending.hash='';state.romInfo.crc=m.crc;state.hashError=null;state.hashPercent=100;render();requestValidation();return;}
     if(m.kind==='applyResult'){if(state.pending.apply!==m.job)return;state.pending.apply='';lock(false);if(m.saved){$('resultTitle').textContent='✓ 補丁已直接另存至你選擇的本機位置';}
-      else{const blob=new Blob((m.buffers||[]).map(b=>new Uint8Array(b)),{type:'application/octet-stream'});state.url=URL.createObjectURL(blob);const a=$('downloadBtn');a.href=state.url;a.setAttribute('aria-disabled','false');a.tabIndex=0;a.hidden=false;a.download=currentName();$('resultTitle').textContent='✓ 補丁已完成，請點選下載另存新檔';}
+      else{const blob=new Blob((m.buffers||[]).map(b=>new Uint8Array(b)),{type:'application/octet-stream'});if(blob.size!==m.size)throw new Error('輸出檔案長度不符');state.outputBlob=blob;state.url=URL.createObjectURL(blob);const a=$('downloadBtn');a.href=state.url;a.setAttribute('aria-disabled','false');a.tabIndex=0;a.hidden=false;a.download=currentName();$('resultTitle').textContent='✓ 補丁已完成，請點選下載另存新檔';$('shareBtn').hidden=!mobile||typeof navigator.share!=='function'||typeof navigator.canShare!=='function';}
       $('result').classList.add('show');$('resultDetails').textContent='輸出大小：'+sizes(m.size)+(m.crc!=null?' ｜ CRC32：'+hex(m.crc):' ｜ 大型檔案未計算輸出 CRC32')+(m.headerRemoved?' ｜ 已移除 512 bytes 檔頭':'')+(m.direction==='reverse'?' ｜ UPS 反向還原':'')+(m.windows!=null?' ｜ 視窗數 '+m.windows:'');progress('處理完成',100);
-      setMessage('good',m.saved?'補丁處理成功，新檔已儲存到你選擇的位置。':'補丁處理成功，可點選右方按鈕下載另存新檔。');return;
+      render();setMessage('good',m.saved?'補丁處理成功，新檔已儲存到你選擇的位置。':'補丁處理成功，請點選下載；手機也可使用支援的分享／儲存至檔案功能。');return;
     }
     if(m.kind==='error'){
       if(m.scope==='inspectRom'){if(m.job!==state.pending.rom)return;state.romError=m.message;state.romInfo=null;$('romFileDetails').textContent='錯誤：'+m.message;}
       else if(m.scope==='inspectPatch'){if(m.job!==state.pending.patch)return;state.patchError=m.message;state.patchInfo=null;$('patchFileDetails').textContent='錯誤：'+m.message;}
       else if(m.scope==='validate'){if(m.job!==state.pending.verify)return;state.validation={ready:false,kind:'bad',message:m.message};}
-      else if(m.scope==='hashRom'){if(m.job!==state.pending.hash)return;}
+      else if(m.scope==='hashRom'){if(m.job!==state.pending.hash)return;state.pending.hash='';state.hashError=m.message;render();requestValidation();return;}
       else if(m.scope==='apply'){if(m.job!==state.pending.apply)return;state.pending.apply='';lock(false);}
       render();setMessage('bad',m.message);return;
     }
   });
-  worker.addEventListener('error',e=>{state.busy=false;render();setMessage('bad','本機補丁工作執行緒發生錯誤：'+(e.message||'請重新開啟 HTML。'));});
-  $('hashBtn').addEventListener('click',()=>{if(!state.rom||state.busy)return;state.pending.hash='hash-'+(++state.seq);progress('計算原始檔 CRC32',0);worker.postMessage({kind:'hashRom',rom:state.rom,job:state.pending.hash});});
+  $('hashBtn').addEventListener('click',startRomHash);
   $('applyBtn').addEventListener('click',async()=>{
     if(!isReady())return;
-    const p=state.patchInfo,v=state.validation;const direct=shouldSaveDirectly(p,v);
+    const p=state.patchInfo,v=state.validation;let direct=shouldSaveDirectly(p,v);
     let handle=null;
-    if(direct){if(typeof window.showSaveFilePicker!=='function'){setMessage('bad','大型檔案須使用支援檔案儲存 API 的 Chrome 或 Edge。');return;}
+    if(direct){if(!directAvailable){setMessage('bad','大型檔案須使用支援檔案儲存 API 的 Chrome 或 Edge。');return;}
+      lock(true);
       try{
         const name=currentName();
         const mode=$('saveMode').value;
@@ -885,18 +999,22 @@ self.onmessage=async ({data:m})=>{
         if(startIn)options.startIn=startIn;
         handle=await window.showSaveFilePicker(options);
         if(handle.name.toLowerCase()===state.rom.name.toLowerCase()){
-          setMessage('bad','輸出檔名與原始 ROM 相同，已中止以免覆蓋原檔。');return;
+          lock(false);setMessage('bad','輸出檔名與原始 ROM 相同，已中止以免覆蓋原檔。');return;
         }
         if(state.romHandle && typeof handle.isSameEntry==='function' && await handle.isSameEntry(state.romHandle)){
-          setMessage('bad','選到了原始 ROM 檔案，已中止以免覆蓋來源。');return;
+          lock(false);setMessage('bad','選到了原始 ROM 檔案，已中止以免覆蓋來源。');return;
         }
-      }catch(e){if(e.name==='AbortError')return;setMessage('bad','無法開啟另存視窗：'+e.message+'。請使用最新版 Chrome／Edge。');return;}
+      }catch(e){lock(false);if(e.name==='AbortError')return;directAvailable=false;$('directSave').checked=false;render();if(shouldSaveDirectly(p,v)){setMessage('bad','無法開啟大型檔案另存視窗：'+e.message+'。請使用桌面 Chrome／Edge。');return;}direct=false;handle=null;}
     }
     clearResult();lock(true);state.pending.apply='apply-'+(++state.seq);progress('準備套用補丁',0);
     setMessage('info',direct?'正在分段寫入你選擇的新檔案。請勿關閉本頁。':'正在本機套用補丁並產生新檔案。');
     worker.postMessage({kind:'apply',job:state.pending.apply,rom:state.rom,patch:state.patch,info:state.patchInfo,handle,manualCrc:p.validation==='crc32'?'':$('manualCrc').value,undo:$('undoPpf').checked});
   });
   $('downloadBtn').addEventListener('click',e=>{if(!state.url){e.preventDefault();return;}$('downloadBtn').download=currentName();});
+  $('shareBtn').addEventListener('click',async()=>{
+    if(!state.outputBlob)return;
+    try{const file=new File([state.outputBlob],currentName(),{type:'application/octet-stream'});if(!navigator.canShare({files:[file]})){setMessage('warn','此瀏覽器不支援分享這種檔案，請按下載，或使用 Safari／Chrome 開啟。');return;}await navigator.share({files:[file],title:currentName()});}catch(e){if(e.name!=='AbortError')setMessage('warn','無法開啟分享選單，請改用下載。');}
+  });
   render();
 })();
 
