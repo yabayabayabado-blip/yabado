@@ -28,7 +28,9 @@ strong.k{color:var(--accent)}
 .toc h2{font-size:1.05rem;margin:0 0 8px}
 .toc ol{margin:0;padding-left:2.4em}
 .toc li{margin:.25em 0;padding-left:.2em}
-.toc a{display:block;padding:4px 0}
+.toc a{display:flex;align-items:flex-start;gap:8px;padding:4px 0}
+.toc .badge{flex:none;margin-top:3px}
+.toc-title{flex:1}
 a{color:var(--accent);text-decoration:none;word-break:break-all}
 a:hover{text-decoration:underline}
 .plat-title{font-size:1.35rem;margin:34px 0 14px;padding-bottom:6px;border-bottom:3px solid var(--line)}
@@ -91,29 +93,29 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:30px}
 <nav class="toc" aria-label="作品目錄">
 <h2>作品目錄</h2>
 <ol>
-<li data-platform="SFC"><a href="#sfc-1"><span class="badge badge-sfc">SFC</span> 川釣太郎Ⅱ（Kawa no Nushi Tsuri 2）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-2"><span class="badge badge-sfc">SFC</span> 坦克戰記 Returns（Metal Max Returns）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-3"><span class="badge badge-sfc">SFC</span> 純愛手札 ～傳說之樹下～（Tokimeki Memorial - Densetsu no Ki no Shita de）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-4"><span class="badge badge-sfc">SFC</span> 藍寶堅尼：美國挑戰賽（Lamborghini American Challenge）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-5"><span class="badge badge-sfc">SFC</span> SD 灌籃高手（From TV Animation Slam Dunk - SD Heat Up!!）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-6"><span class="badge badge-sfc">SFC</span> 櫻桃小丸子 努力365天之卷（Chibi Maruko-chan - Harikiri 365-nichi no Maki）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-7"><span class="badge badge-sfc">SFC</span> 超級機器人大戰外傳 魔裝機神（Super Robot Taisen Gaiden - Masoukishin - The Lord of Elemental）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-8"><span class="badge badge-sfc">SFC</span> 龍戰士1 美版（Breath of Fire）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-9"><span class="badge badge-sfc">SFC</span> 龍戰士1 日版（Breath of Fire - Ryuu no Senshi）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-10"><span class="badge badge-sfc">SFC</span> SD鋼彈外傳2 圓桌騎士（SD Gundam Gaiden 2 - Entaku no Kishi）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-11"><span class="badge badge-sfc">SFC</span> 大貝獸物語1代（Daikaijuu Monogatari）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-12"><span class="badge badge-sfc">SFC</span> 大貝獸物語 II（Daikaijuu Monogatari II）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-13"><span class="badge badge-sfc">SFC</span> 坦克戰記Ⅱ（Metal Max 2）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-14"><span class="badge badge-sfc">SFC</span> 天使之翼3：皇帝的挑戰（Captain Tsubasa III - Koutei no Chousen）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-15"><span class="badge badge-sfc">SFC</span> SD鋼彈外傳 騎士鋼彈物語：偉大遺產（SD Gundam Gaiden - Knight Gundam Monogatari - Ooinaru Isan）繁體中文化附攻略</a></li>
-<li data-platform="SFC"><a href="#sfc-16"><span class="badge badge-sfc">SFC</span> 熱血大陸：燃燒英雄（Nekketsu Tairiku: Burning Heroes）繁體中文化附攻略</a></li>
-<li data-platform="GBA"><a href="#gba-1"><span class="badge badge-gba">GBA</span> 麻雀刑事（Mahjong Keiji）繁體中文化附攻略</a></li>
-<li data-platform="FC"><a href="#fc-1"><span class="badge badge-fc">FC</span> SD鋼彈外傳：騎士鋼彈物語（SD Gundam Gaiden - Knight Gundam Monogatari）繁體中文化附攻略</a></li>
-<li data-platform="FC"><a href="#fc-2"><span class="badge badge-fc">FC</span> 三國志Ⅱ 霸王的大陸（Sangokushi II - Haou no Tairiku）繁體中文化附攻略</a></li>
-<li data-platform="FC"><a href="#fc-3"><span class="badge badge-fc">FC</span> 希特勒復活（Bionic Commando）繁體中文化</a></li>
-<li data-platform="FC"><a href="#fc-4"><span class="badge badge-fc">FC</span> 天使之翼2（Captain Tsubasa II - Super Striker）繁體中文化</a></li>
-<li data-platform="FC"><a href="#fc-5"><span class="badge badge-fc">FC</span> AV 麻雀俱樂部（AV Mahjong Club）繁體中文化附攻略</a></li>
-<li data-platform="PSP"><a href="#psp-1"><span class="badge badge-psp">PSP</span> MLB 08: The Show 繁體中文化附攻略</a></li>
+<li data-platform="SFC"><a href="#sfc-1"><span class="badge badge-sfc">SFC</span><span class="toc-title">川釣太郎Ⅱ（Kawa no Nushi Tsuri 2）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-2"><span class="badge badge-sfc">SFC</span><span class="toc-title">坦克戰記 Returns（Metal Max Returns）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-3"><span class="badge badge-sfc">SFC</span><span class="toc-title">純愛手札 ～傳說之樹下～（Tokimeki Memorial - Densetsu no Ki no Shita de）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-4"><span class="badge badge-sfc">SFC</span><span class="toc-title">藍寶堅尼：美國挑戰賽（Lamborghini American Challenge）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-5"><span class="badge badge-sfc">SFC</span><span class="toc-title">SD 灌籃高手（From TV Animation Slam Dunk - SD Heat Up!!）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-6"><span class="badge badge-sfc">SFC</span><span class="toc-title">櫻桃小丸子 努力365天之卷（Chibi Maruko-chan - Harikiri 365-nichi no Maki）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-7"><span class="badge badge-sfc">SFC</span><span class="toc-title">超級機器人大戰外傳 魔裝機神（Super Robot Taisen Gaiden - Masoukishin - The Lord of Elemental）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-8"><span class="badge badge-sfc">SFC</span><span class="toc-title">龍戰士1 美版（Breath of Fire）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-9"><span class="badge badge-sfc">SFC</span><span class="toc-title">龍戰士1 日版（Breath of Fire - Ryuu no Senshi）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-10"><span class="badge badge-sfc">SFC</span><span class="toc-title">SD鋼彈外傳2 圓桌騎士（SD Gundam Gaiden 2 - Entaku no Kishi）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-11"><span class="badge badge-sfc">SFC</span><span class="toc-title">大貝獸物語1代（Daikaijuu Monogatari）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-12"><span class="badge badge-sfc">SFC</span><span class="toc-title">大貝獸物語 II（Daikaijuu Monogatari II）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-13"><span class="badge badge-sfc">SFC</span><span class="toc-title">坦克戰記Ⅱ（Metal Max 2）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-14"><span class="badge badge-sfc">SFC</span><span class="toc-title">天使之翼3：皇帝的挑戰（Captain Tsubasa III - Koutei no Chousen）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-15"><span class="badge badge-sfc">SFC</span><span class="toc-title">SD鋼彈外傳 騎士鋼彈物語：偉大遺產（SD Gundam Gaiden - Knight Gundam Monogatari - Ooinaru Isan）繁體中文化附攻略</span></a></li>
+<li data-platform="SFC"><a href="#sfc-16"><span class="badge badge-sfc">SFC</span><span class="toc-title">熱血大陸：燃燒英雄（Nekketsu Tairiku: Burning Heroes）繁體中文化附攻略</span></a></li>
+<li data-platform="GBA"><a href="#gba-1"><span class="badge badge-gba">GBA</span><span class="toc-title">麻雀刑事（Mahjong Keiji）繁體中文化附攻略</span></a></li>
+<li data-platform="FC"><a href="#fc-1"><span class="badge badge-fc">FC</span><span class="toc-title">SD鋼彈外傳：騎士鋼彈物語（SD Gundam Gaiden - Knight Gundam Monogatari）繁體中文化附攻略</span></a></li>
+<li data-platform="FC"><a href="#fc-2"><span class="badge badge-fc">FC</span><span class="toc-title">三國志Ⅱ 霸王的大陸（Sangokushi II - Haou no Tairiku）繁體中文化附攻略</span></a></li>
+<li data-platform="FC"><a href="#fc-3"><span class="badge badge-fc">FC</span><span class="toc-title">希特勒復活（Bionic Commando）繁體中文化</span></a></li>
+<li data-platform="FC"><a href="#fc-4"><span class="badge badge-fc">FC</span><span class="toc-title">天使之翼2（Captain Tsubasa II - Super Striker）繁體中文化</span></a></li>
+<li data-platform="FC"><a href="#fc-5"><span class="badge badge-fc">FC</span><span class="toc-title">AV 麻雀俱樂部（AV Mahjong Club）繁體中文化附攻略</span></a></li>
+<li data-platform="PSP"><a href="#psp-1"><span class="badge badge-psp">PSP</span><span class="toc-title">MLB 08: The Show 繁體中文化附攻略</span></a></li>
 </ol>
 </nav>
 
